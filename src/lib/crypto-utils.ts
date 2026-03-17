@@ -21,11 +21,11 @@ function isApiKeyObject(value: unknown): value is ApiKeyObject {
 
 /**
  * 从环境变量派生加密密钥
- * 优先使用 API_ENCRYPTION_KEY（开源版本固定值）
+ * 优先使用 API_ENCRYPTION_KEY（默认固定值）
  * 后备使用 NEXTAUTH_SECRET
  */
 function deriveEncryptionKey(): Buffer {
-    // 优先使用专用的加密密钥（开源版本建议使用固定值）
+    // 优先使用专用的加密密钥（建议使用固定值）
     const secret = process.env.API_ENCRYPTION_KEY || process.env.NEXTAUTH_SECRET
 
     if (!secret) {

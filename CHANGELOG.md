@@ -34,4 +34,4 @@ All notable changes to this project will be documented in this file.
 ## [v0.1] - 2026-02-27
 
 ### 🎉 首次发布
-- 项目初始开源版本
+- 项目初始版本

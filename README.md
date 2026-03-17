@@ -8,7 +8,7 @@
   <img src="public/banner.png" alt="waoowaoo" width="600">
 </p>
 
-<h1 align="center">waoowaoo AI 影视 Studio</h1>
+<h1 align="center">拾光成剧｜每个人都是导演</h1>
 
 <p align="center">
   一款基于 AI 技术的短剧/漫画视频制作工具，支持从小说文本自动生成分镜、角色、场景，并制作成完整视频。

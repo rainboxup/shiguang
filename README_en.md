@@ -2,7 +2,7 @@
   <img src="public/banner.png" alt="waoowaoo" width="600">
 </p>
 
-<h1 align="center">waoowaoo AI Video Studio</h1>
+<h1 align="center">Turn Moments into Drama | Everyone Can Be a Director</h1>
 
 <p align="center">
   An AI-powered tool for creating short drama / comic videos — automatically generates storyboards, characters, and scenes from novel text, then assembles them into complete videos.
