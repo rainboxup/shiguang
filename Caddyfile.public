@@ -1,0 +1,23 @@
+:80 {
+  encode gzip
+
+  handle /panelcn* {
+    reverse_proxy 127.0.0.1:22222
+  }
+
+  handle /assets/* {
+    reverse_proxy 127.0.0.1:22222
+  }
+
+  handle /api/v2/* {
+    reverse_proxy 127.0.0.1:22222
+  }
+
+  handle /admin/queues* {
+    reverse_proxy 127.0.0.1:13010
+  }
+
+  handle {
+    reverse_proxy 127.0.0.1:13001
+  }
+}
