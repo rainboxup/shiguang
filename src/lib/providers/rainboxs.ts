@@ -162,32 +162,6 @@ function isRainboxsPresetModelAvailable(modelId: string, available: Set<string>)
   return false
 }
 
-export function getRainboxsConfiguredApiKey(): string {
-  return trimOrEmpty(process.env.RAINBOXS_API_KEY)
-}
-
-export function getRainboxsConfiguredBaseUrl(): string {
-  const configured = trimOrEmpty(process.env.RAINBOXS_BASE_URL)
-  return configured || RAINBOXS_DEFAULT_BASE_URL
-}
-
-export function hasRainboxsGlobalConfig(): boolean {
-  return getRainboxsConfiguredApiKey().length > 0
-}
-
-export function buildRainboxsDefaultProvider() {
-  if (!hasRainboxsGlobalConfig()) return null
-
-  return {
-    id: RAINBOXS_PROVIDER_ID,
-    name: RAINBOXS_PROVIDER_NAME,
-    baseUrl: getRainboxsConfiguredBaseUrl(),
-    hidden: false,
-    apiMode: 'openai-official' as const,
-    gatewayRoute: 'openai-compat' as const,
-  }
-}
-
 export function isRainboxsProvider(input: { id?: string; baseUrl?: string }): boolean {
   if (trimOrEmpty(input.id) === RAINBOXS_PROVIDER_ID) return true
 

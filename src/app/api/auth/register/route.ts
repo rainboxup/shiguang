@@ -4,11 +4,6 @@ import { logAuthAction } from '@/lib/logging/semantic'
 import { apiHandler, ApiError } from '@/lib/api-errors'
 import { prisma } from '@/lib/prisma'
 import { checkRateLimit, getClientIp, AUTH_REGISTER_LIMIT } from '@/lib/rate-limit'
-import { encryptApiKey } from '@/lib/crypto-utils'
-import {
-  buildRainboxsDefaultProvider,
-  getRainboxsConfiguredApiKey,
-} from '@/lib/providers/rainboxs'
 
 export const POST = apiHandler(async (request: NextRequest) => {
   // 🛡️ IP 限流
@@ -73,32 +68,6 @@ export const POST = apiHandler(async (request: NextRequest) => {
         totalSpent: 0
       }
     })
-
-    const rainboxsProvider = buildRainboxsDefaultProvider()
-    const rainboxsApiKey = getRainboxsConfiguredApiKey()
-    if (rainboxsProvider && rainboxsApiKey) {
-      await tx.userPreference.upsert({
-        where: { userId: newUser.id },
-        update: {
-          customProviders: JSON.stringify([
-            {
-              ...rainboxsProvider,
-              apiKey: encryptApiKey(rainboxsApiKey),
-            },
-          ]),
-        },
-        create: {
-          userId: newUser.id,
-          customProviders: JSON.stringify([
-            {
-              ...rainboxsProvider,
-              apiKey: encryptApiKey(rainboxsApiKey),
-            },
-          ]),
-        },
-      })
-    }
-
     return newUser
   })
 
