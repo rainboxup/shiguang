@@ -81,6 +81,8 @@ tmp/
 debug-request.json
 *.codexbak
 extract_chinese.py
+.workflow/
+.codex-export/
 
 # internal AI agent config (not for public)
 AGENTS.md
