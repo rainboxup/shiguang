@@ -43,7 +43,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <Link href={{ pathname: session ? '/workspace' : '/' }} className="group">
                 <Image
-                  src="/logo-small.png?v=3"
+                  src="/logo-small.png?v=4"
                   alt={tc('appName')}
                   width={80}
                   height={80}
